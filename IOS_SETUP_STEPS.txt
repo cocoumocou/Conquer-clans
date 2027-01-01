@@ -1,0 +1,31 @@
+=== دليل بناء ورفع Command Clash 3D على Apple TestFlight و App Store (بدون Mac) ===
+
+1) التجهيز على GitHub:
+   - فك ضغط ملف CommandClash_iOS_AppStore_Kit.zip.
+   - اعمل Repository جديد على GitHub وارفع كل الملفات دي جواه (بنفس الترتيب: package.json, capacitor.config.json, codemagic.yaml, وفولدر www/).
+   - (اختياري) لو نزّلت موديلات 3D حقيقية .glb حطها جوه فولدر www/models/ قبل الرفع.
+
+2) إنشاء التطبيق على App Store Connect:
+   - ادخل على https://appstoreconnect.apple.com بحساب Apple Developer.
+   - اضغط Apps -> + -> New App.
+   - اختار iOS واكتب الاسم: Command Clash 3D.
+   - اختار Bundle ID: com.elkholy.commandclash (لو حابب تغيره، غيره في capacitor.config.json و codemagic.yaml بنفس الاسم).
+   - من Users and Access -> Integrations -> App Store Connect API: اعمل مفتاح API جديد بصلاحية App Manager ونزّل ملف الـ .p8.
+
+3) البناء السحابي على Codemagic (بدون جهاز Mac):
+   - افتح حساب على https://codemagic.io واربطه بحساب GitHub واختار الريبو.
+   - من Teams -> Integrations -> Developer Portal: اربط مفتاح أبل (Issuer ID + Key ID + ملف .p8) وسمّ التكامل "codemagic".
+   - اضغط Start New Build على Workflow: ios-appstore-release.
+   - Codemagic هيبني تطبيق iOS ويحقن إعدادات Apple ATT و Google AdMob تلقائياً في Info.plist ويرفعه على TestFlight!
+
+4) التجربة على الآيفون (TestFlight):
+   - نزّل تطبيق TestFlight من App Store على الآيفون.
+   - خلال 10-30 دقيقة من انتهاء الـ Build هتظهر اللعبة جوه TestFlight -> اضغط Install وجربها بإعلانات Google التجريبية الرسمية.
+
+5) قبل النشر النهائي على App Store (تفعيل أرباح AdMob الحقيقية):
+   - افتح حساب على https://admob.google.com وسجّل تطبيق iOS جديد.
+   - اعمل Rewarded Ad Unit جديد، وهتستلم رقمين:
+     1) App ID (تضعه في codemagic.yaml مكان ADMOB_IOS_APP_ID وفي www/index.html مكان ADMOB_CONFIG.iosAppId)
+     2) Rewarded Ad Unit ID (تضعه في www/index.html مكان ADMOB_CONFIG.iosRewardedId)
+   - في www/index.html غيّر السطر isTesting: true إلى isTesting: false.
+   - اعمل Build جديد وارفعه، وفي App Store Connect حط رابط privacy.html (من GitHub Pages) في خانة Privacy Policy URL واضغط Submit for Review.
