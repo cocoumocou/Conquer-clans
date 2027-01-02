@@ -1,0 +1,20 @@
+{
+  "appId": "com.elkholy.commandclash",
+  "appName": "Command Clash 3D",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "preferredContentMode": "mobile",
+    "backgroundColor": "#070d19"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#070d19",
+      "showSpinner": false
+    }
+  }
+}
